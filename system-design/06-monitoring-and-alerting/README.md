@@ -11,7 +11,7 @@
 - The architecture: an agent per node, distributors, Kafka, ingesters, S3, queriers, a ruler and an alerts outbox.
 - Control plane vs data plane: why the alerts keep working when the rules database is down.
 
-**Before reading**: [Load balancers](../../platform-infra/05-load-balancers/README.md) (why gRPC needs L7 balancing), [Caching at scale](../04-caching-at-scale/README.md) (Atlassian caching its tenant directory locally) and [CDC and Kafka](../../database-internals/04-cdc-and-kafka/README.md) (offsets and at-least-once). The alerts outbox is the same pattern as the jobs table in my [distributed scheduler](https://github.com/JoelTeoGom/distributed-scheduler).
+**Before reading**: [Load balancers](../../platform-infra/05-load-balancers/README.md) (why gRPC needs L7 balancing), [Caching at scale](../04-caching-at-scale/README.md) (Atlassian caching its tenant directory locally), [CDC and Kafka](../../database-internals/04-cdc-and-kafka/README.md) (offsets and at-least-once) and [Data on the wire](../../security-and-networking/03-data-on-the-wire/README.md) (protobuf, compression and batching, which the payload section uses). The alerts outbox is the same pattern as the jobs table in my [distributed scheduler](https://github.com/JoelTeoGom/distributed-scheduler).
 
 ---
 

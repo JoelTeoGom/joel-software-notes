@@ -8,6 +8,7 @@ How attacks use the network underneath an application, and the defenses that hol
 |---|---|---|
 | 01 | [SSRF](01-ssrf/README.md) | what SSRF is, read vs blind, why URL validation fails (DNS rebinding), checking the IP in `net.Dialer.Control`, forward proxies and `CONNECT`, egress proxies like Stripe's Smokescreen |
 | 02 | [HTTPS](02-https/README.md) | what TLS guarantees, where certificates come from (CSR, ACME, chain of trust), the TLS 1.3 handshake, session keys and forward secrecy, the cost, browser vs curl vs Go, where TLS ends in a platform |
+| 03 | [Data on the wire](03-data-on-the-wire/README.md) | what TCP guarantees and why protocols frame messages, ports as configuration, text vs binary, JSON vs protobuf byte by byte, row vs columnar, transport vs payload format, LZ4 and when compression pays, full-duplex vs multiplexed protocols (ClickHouse's ch-go as the example) |
 
 ## Glossary
 
@@ -35,3 +36,17 @@ How attacks use the network underneath an application, and the defenses that hol
 | Forward secrecy | Stealing the long-term private key later doesn't decrypt past sessions |
 | mTLS | Mutual TLS: both sides present a certificate, so the server also authenticates the client |
 | TLS termination | Decrypting TLS at a proxy or ingress and forwarding plain HTTP to the service behind it |
+| Byte stream | What TCP delivers: ordered bytes with no message boundaries |
+| Framing | How a protocol marks where each message starts and ends, usually a type plus a length |
+| Flow control | TCP keeping the sender from overflowing the receiver (the receive window) |
+| Congestion control | TCP keeping the sender from overflowing the network (Cubic, BBR) |
+| Serialization | Turning a structure in memory into a flat sequence of bytes the other side can rebuild |
+| Text format | Every byte is a character (JSON, CSV); numbers have to be parsed |
+| Binary format | The bytes are the values themselves (protobuf, ClickHouse Native) |
+| Little-endian | Lowest byte first; how x86 and ARM store integers |
+| Varint | Variable-length integer: 7 bits per byte, high bit = more bytes follow |
+| Protobuf tag | `(field_number << 3) \| wire_type`, written before each value instead of the field name |
+| Columnar format | Values of one column stored together; structure declared once per block |
+| LZ4 / ZSTD | Compression codecs: LZ4 is fast, ZSTD gives a better ratio for more CPU |
+| Bandwidth / throughput / latency | Link capacity / what you actually move per second / time for one operation |
+| Multiplexing | Many concurrent requests on one connection, each frame tagged with a stream ID (HTTP/2) |
